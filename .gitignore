@@ -1,0 +1,70 @@
+# Downloaded source data and generated local artifacts
+data/raw/
+data/indian/raw/
+data/indian/processed/
+data/processed/
+logs/
+
+# Secrets and Kaggle credentials
+.env
+.env.*
+!.env.example
+.kaggle/
+kaggle.json
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.cache/
+.local/
+.tunnel-client/
+
+# Developer machines, database exports and local secrets
+.DS_Store
+*.log
+*.sql.gz
+*.sql.bz2
+*.sql.xz
+*.dump
+*.bak
+*.sqlite*
+*.pem
+*.key
+*.sql
+!/database/indian/analytics_views.sql
+!/database/indian/business_queries.sql
+!/database/indian/multidimensional_views.sql
+!/database/indian/privacy_business_queries.sql
+!/database/indian/schema.sql
+!/database/schema.sql
+dumps/
+backups/
+*.csv
+*.zip
+.my.cnf
+.mylogin.cnf
+claude_desktop_config.json*
+
+# Trusted local benchmark results contain individual source identifiers.
+tests/fixtures/sql_benchmark.json
+docs/sql_query_report.md
+
+*.sql.*
+*.dmp
+*.sqlitedb
+*.gz
+*.tar
+*.tgz
+
+# Private screenshot originals
+/screenshots/private-originals/

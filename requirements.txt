@@ -1,0 +1,7 @@
+kagglehub==1.0.3
+pandas
+mysql-connector-python
+python-dotenv
+mcp==1.30.0
+sqlglot==29.0.1
+pytest==9.2.0

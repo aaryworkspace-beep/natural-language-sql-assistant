@@ -1,0 +1,1428 @@
+{
+  "captured_utc": "2026-12-01T13:54:30.243872+00:00",
+  "database": "indian_ecommerce_db",
+  "note": "Captured from MCP aggregate views and independently rerun; decimals are strings.",
+  "benchmarks": [
+    {
+      "id": "P01",
+      "difficulty": "Easy",
+      "question": "How many delivered orders are represented by state and category?",
+      "sql": "SELECT SUM(order_count) AS delivered_orders FROM analytics_sales_by_state_category;",
+      "expected_result": {
+        "columns": [
+          "delivered_orders"
+        ],
+        "rows": [
+          [
+            "200139"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P02",
+      "difficulty": "Easy",
+      "question": "What is the delivered net sales total by state and category?",
+      "sql": "SELECT SUM(total_amount) AS delivered_net_sales FROM analytics_sales_by_state_category;",
+      "expected_result": {
+        "columns": [
+          "delivered_net_sales"
+        ],
+        "rows": [
+          [
+            "4741566354.41"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P03",
+      "difficulty": "Easy",
+      "question": "Which category has the highest delivered net sales in Haryana?",
+      "sql": "SELECT category,total_amount,order_count FROM analytics_sales_by_state_category WHERE state='Haryana' ORDER BY total_amount DESC,category LIMIT 1;",
+      "expected_result": {
+        "columns": [
+          "category",
+          "total_amount",
+          "order_count"
+        ],
+        "rows": [
+          [
+            "Electronics",
+            "432427586.80",
+            6829
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P04",
+      "difficulty": "Easy",
+      "question": "Which five categories have the most delivered units in Haryana?",
+      "sql": "SELECT category,units FROM analytics_sales_by_state_category WHERE state='Haryana' ORDER BY units DESC,category LIMIT 5;",
+      "expected_result": {
+        "columns": [
+          "category",
+          "units"
+        ],
+        "rows": [
+          [
+            "Electronics",
+            "8493"
+          ],
+          [
+            "Fashion",
+            "6513"
+          ],
+          [
+            "Home",
+            "4257"
+          ],
+          [
+            "Grocery",
+            "4233"
+          ],
+          [
+            "Sports",
+            "3743"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P05",
+      "difficulty": "Easy",
+      "question": "Which five states have the highest delivered electronics net sales?",
+      "sql": "SELECT state,total_amount FROM analytics_sales_by_state_category WHERE category='Electronics' ORDER BY total_amount DESC,state LIMIT 5;",
+      "expected_result": {
+        "columns": [
+          "state",
+          "total_amount"
+        ],
+        "rows": [
+          [
+            "UP",
+            "448090578.85"
+          ],
+          [
+            "Rajasthan",
+            "439597202.09"
+          ],
+          [
+            "Haryana",
+            "432427586.80"
+          ],
+          [
+            "Maharashtra",
+            "352378620.14"
+          ],
+          [
+            "Punjab",
+            "348222209.50"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P06",
+      "difficulty": "Easy",
+      "question": "Which city and category combinations have the most delivered orders?",
+      "sql": "SELECT state,city,category,order_count FROM analytics_sales_by_city_category ORDER BY order_count DESC,state,city,category LIMIT 5;",
+      "expected_result": {
+        "columns": [
+          "state",
+          "city",
+          "category",
+          "order_count"
+        ],
+        "rows": [
+          [
+            "Tamil Nadu",
+            "Madurai",
+            "Electronics",
+            1512
+          ],
+          [
+            "Delhi",
+            "New Delhi",
+            "Electronics",
+            1511
+          ],
+          [
+            "Gujarat",
+            "Vadodara",
+            "Electronics",
+            1464
+          ],
+          [
+            "UP",
+            "Varanasi",
+            "Electronics",
+            1462
+          ],
+          [
+            "UP",
+            "Kanpur",
+            "Electronics",
+            1441
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P07",
+      "difficulty": "Easy",
+      "question": "What is the delivered net sales by category in Pune?",
+      "sql": "SELECT category,total_amount FROM analytics_sales_by_city_category WHERE state='Maharashtra' AND city='Pune' ORDER BY total_amount DESC,category;",
+      "expected_result": {
+        "columns": [
+          "category",
+          "total_amount"
+        ],
+        "rows": [
+          [
+            "Electronics",
+            "83618818.24"
+          ],
+          [
+            "Home",
+            "15823914.16"
+          ],
+          [
+            "Sports",
+            "8514580.12"
+          ],
+          [
+            "Fashion",
+            "6797069.99"
+          ],
+          [
+            "Grocery",
+            "978298.52"
+          ],
+          [
+            "Beauty",
+            "783389.20"
+          ],
+          [
+            "Books",
+            "344566.78"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P08",
+      "difficulty": "Easy",
+      "question": "Which category had the most delivered orders in Chennai?",
+      "sql": "SELECT category,order_count FROM analytics_sales_by_city_category WHERE city='Chennai' AND state='Tamil Nadu' ORDER BY order_count DESC,category LIMIT 1;",
+      "expected_result": {
+        "columns": [
+          "category",
+          "order_count"
+        ],
+        "rows": [
+          [
+            "Electronics",
+            1375
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P09",
+      "difficulty": "Easy",
+      "question": "Which brand generated the highest delivered net sales?",
+      "sql": "SELECT brand,total_amount,order_count FROM analytics_sales_by_brand ORDER BY total_amount DESC,brand LIMIT 1;",
+      "expected_result": {
+        "columns": [
+          "brand",
+          "total_amount",
+          "order_count"
+        ],
+        "rows": [
+          [
+            "HP",
+            "754932335.37",
+            10744
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P10",
+      "difficulty": "Easy",
+      "question": "Which five brands sold the most delivered units?",
+      "sql": "SELECT brand,units FROM analytics_sales_by_brand ORDER BY units DESC,brand LIMIT 5;",
+      "expected_result": {
+        "columns": [
+          "brand",
+          "units"
+        ],
+        "rows": [
+          [
+            "Puma",
+            "16145"
+          ],
+          [
+            "Nike",
+            "15930"
+          ],
+          [
+            "Noise",
+            "13453"
+          ],
+          [
+            "Apple",
+            "13354"
+          ],
+          [
+            "HP",
+            "13328"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P11",
+      "difficulty": "Easy",
+      "question": "Which five product names have the highest delivered sales nationally?",
+      "sql": "SELECT product_name,category,total_amount FROM analytics_sales_by_product ORDER BY total_amount DESC,product_name,category LIMIT 5;",
+      "expected_result": {
+        "columns": [
+          "product_name",
+          "category",
+          "total_amount"
+        ],
+        "rows": [
+          [
+            "Noise Watch V1",
+            "Electronics",
+            "154871435.80"
+          ],
+          [
+            "Samsung Mobile V4",
+            "Electronics",
+            "141414476.28"
+          ],
+          [
+            "HP Laptop V5",
+            "Electronics",
+            "129040347.55"
+          ],
+          [
+            "boAt Headphones V8",
+            "Electronics",
+            "128117634.66"
+          ],
+          [
+            "Noise Watch V7",
+            "Electronics",
+            "114446849.61"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P12",
+      "difficulty": "Easy",
+      "question": "Which five product names sold the most delivered units nationally?",
+      "sql": "SELECT product_name,category,units FROM analytics_sales_by_product ORDER BY units DESC,product_name,category LIMIT 5;",
+      "expected_result": {
+        "columns": [
+          "product_name",
+          "category",
+          "units"
+        ],
+        "rows": [
+          [
+            "boAt Headphones V6",
+            "Electronics",
+            "2754"
+          ],
+          [
+            "Samsung Mobile V4",
+            "Electronics",
+            "2281"
+          ],
+          [
+            "HP Laptop V10",
+            "Electronics",
+            "2252"
+          ],
+          [
+            "Samsung Mobile V3",
+            "Electronics",
+            "2225"
+          ],
+          [
+            "boAt Headphones V8",
+            "Electronics",
+            "2167"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P13",
+      "difficulty": "Medium",
+      "question": "How many delivered orders and net sales are recorded by state for UPI?",
+      "sql": "SELECT state,order_count,total_amount FROM analytics_sales_by_state_payment WHERE payment_mode='UPI' ORDER BY order_count DESC,state LIMIT 5;",
+      "expected_result": {
+        "columns": [
+          "state",
+          "order_count",
+          "total_amount"
+        ],
+        "rows": [
+          [
+            "UP",
+            13468,
+            "327895274.24"
+          ],
+          [
+            "Rajasthan",
+            13316,
+            "330629937.58"
+          ],
+          [
+            "Haryana",
+            13076,
+            "316340252.59"
+          ],
+          [
+            "Maharashtra",
+            10495,
+            "262156800.69"
+          ],
+          [
+            "Punjab",
+            10324,
+            "253558751.29"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P14",
+      "difficulty": "Medium",
+      "question": "What payment methods were used for delivered orders in Maharashtra?",
+      "sql": "SELECT payment_mode,order_count,total_amount FROM analytics_sales_by_state_payment WHERE state='Maharashtra' ORDER BY order_count DESC,payment_mode;",
+      "expected_result": {
+        "columns": [
+          "payment_mode",
+          "order_count",
+          "total_amount"
+        ],
+        "rows": [
+          [
+            "UPI",
+            10495,
+            "262156800.69"
+          ],
+          [
+            "COD",
+            6745,
+            "153078323.33"
+          ],
+          [
+            "Debit Card",
+            2273,
+            "46818301.85"
+          ],
+          [
+            "Credit Card",
+            851,
+            "22707460.75"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P15",
+      "difficulty": "Medium",
+      "question": "Which payment modes are most popular for delivered Electronics orders?",
+      "sql": "SELECT payment_mode,order_count FROM analytics_sales_by_category_payment WHERE category='Electronics' ORDER BY order_count DESC,payment_mode;",
+      "expected_result": {
+        "columns": [
+          "payment_mode",
+          "order_count"
+        ],
+        "rows": [
+          [
+            "UPI",
+            29663
+          ],
+          [
+            "COD",
+            16026
+          ],
+          [
+            "Debit Card",
+            4984
+          ],
+          [
+            "Credit Card",
+            2903
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P16",
+      "difficulty": "Medium",
+      "question": "Which categories have the most delivered debit card orders?",
+      "sql": "SELECT category,order_count FROM analytics_sales_by_category_payment WHERE payment_mode='Debit Card' ORDER BY order_count DESC,category;",
+      "expected_result": {
+        "columns": [
+          "category",
+          "order_count"
+        ],
+        "rows": [
+          [
+            "Home",
+            5442
+          ],
+          [
+            "Grocery",
+            5311
+          ],
+          [
+            "Electronics",
+            4984
+          ],
+          [
+            "Beauty",
+            2715
+          ],
+          [
+            "Sports",
+            2377
+          ],
+          [
+            "Fashion",
+            2295
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P17",
+      "difficulty": "Medium",
+      "question": "Which five months had the largest delivered net sales in Haryana?",
+      "sql": "SELECT order_month,total_amount FROM analytics_sales_by_state_month WHERE state='Haryana' ORDER BY total_amount DESC,order_month LIMIT 5;",
+      "expected_result": {
+        "columns": [
+          "order_month",
+          "total_amount"
+        ],
+        "rows": [
+          [
+            "2026-01",
+            "26786992.50"
+          ],
+          [
+            "2024-12",
+            "25994411.85"
+          ],
+          [
+            "2025-05",
+            "25940033.87"
+          ],
+          [
+            "2025-10",
+            "25328004.05"
+          ],
+          [
+            "2026-03",
+            "25319747.60"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P18",
+      "difficulty": "Medium",
+      "question": "What are Haryana delivered sales by year?",
+      "sql": "SELECT LEFT(order_month,4) AS order_year,SUM(order_count) AS orders,SUM(total_amount) AS amount FROM analytics_sales_by_state_month WHERE state='Haryana' GROUP BY LEFT(order_month,4) ORDER BY order_year;",
+      "expected_result": {
+        "columns": [
+          "order_year",
+          "orders",
+          "amount"
+        ],
+        "rows": [
+          [
+            "2024",
+            "7140",
+            "164649495.23"
+          ],
+          [
+            "2025",
+            "12356",
+            "285866847.70"
+          ],
+          [
+            "2026",
+            "6160",
+            "147204324.35"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P19",
+      "difficulty": "Medium",
+      "question": "What were the five highest delivered sales months for Electronics?",
+      "sql": "SELECT order_month,total_amount FROM analytics_sales_by_category_month WHERE category='Electronics' ORDER BY total_amount DESC,order_month LIMIT 5;",
+      "expected_result": {
+        "columns": [
+          "order_month",
+          "total_amount"
+        ],
+        "rows": [
+          [
+            "2026-03",
+            "144137390.32"
+          ],
+          [
+            "2025-04",
+            "143615706.43"
+          ],
+          [
+            "2025-10",
+            "143133062.95"
+          ],
+          [
+            "2025-12",
+            "142942164.88"
+          ],
+          [
+            "2025-05",
+            "141840064.98"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P20",
+      "difficulty": "Medium",
+      "question": "What are annual delivered sales for each category in 2025?",
+      "sql": "SELECT category,SUM(total_amount) AS amount FROM analytics_sales_by_category_month WHERE order_month LIKE '2025-%' GROUP BY category ORDER BY amount DESC,category;",
+      "expected_result": {
+        "columns": [
+          "category",
+          "amount"
+        ],
+        "rows": [
+          [
+            "Electronics",
+            "1655717404.49"
+          ],
+          [
+            "Home",
+            "276237083.22"
+          ],
+          [
+            "Sports",
+            "185040345.43"
+          ],
+          [
+            "Fashion",
+            "127782483.29"
+          ],
+          [
+            "Grocery",
+            "16477703.28"
+          ],
+          [
+            "Beauty",
+            "14905519.88"
+          ],
+          [
+            "Books",
+            "7158815.43"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P21",
+      "difficulty": "Medium",
+      "question": "Which five state and category combinations have the highest delivered sales?",
+      "sql": "SELECT state,category,total_amount FROM analytics_sales_by_state_category ORDER BY total_amount DESC,state,category LIMIT 5;",
+      "expected_result": {
+        "columns": [
+          "state",
+          "category",
+          "total_amount"
+        ],
+        "rows": [
+          [
+            "UP",
+            "Electronics",
+            "448090578.85"
+          ],
+          [
+            "Rajasthan",
+            "Electronics",
+            "439597202.09"
+          ],
+          [
+            "Haryana",
+            "Electronics",
+            "432427586.80"
+          ],
+          [
+            "Maharashtra",
+            "Electronics",
+            "352378620.14"
+          ],
+          [
+            "Punjab",
+            "Electronics",
+            "348222209.50"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P22",
+      "difficulty": "Medium",
+      "question": "Which five city and category combinations have the highest delivered sales?",
+      "sql": "SELECT state,city,category,total_amount FROM analytics_sales_by_city_category ORDER BY total_amount DESC,state,city,category LIMIT 5;",
+      "expected_result": {
+        "columns": [
+          "state",
+          "city",
+          "category",
+          "total_amount"
+        ],
+        "rows": [
+          [
+            "Tamil Nadu",
+            "Madurai",
+            "Electronics",
+            "100087855.18"
+          ],
+          [
+            "Delhi",
+            "New Delhi",
+            "Electronics",
+            "99321242.53"
+          ],
+          [
+            "UP",
+            "Kanpur",
+            "Electronics",
+            "92534103.26"
+          ],
+          [
+            "Maharashtra",
+            "Thane",
+            "Electronics",
+            "92329901.22"
+          ],
+          [
+            "Punjab",
+            "Amritsar",
+            "Electronics",
+            "91994220.10"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P23",
+      "difficulty": "Medium",
+      "question": "Which five states have the highest delivered sales across categories?",
+      "sql": "SELECT state,SUM(total_amount) AS amount FROM analytics_sales_by_state_category GROUP BY state ORDER BY amount DESC,state LIMIT 5;",
+      "expected_result": {
+        "columns": [
+          "state",
+          "amount"
+        ],
+        "rows": [
+          [
+            "UP",
+            "618705870.26"
+          ],
+          [
+            "Rajasthan",
+            "604744565.25"
+          ],
+          [
+            "Haryana",
+            "597720667.28"
+          ],
+          [
+            "Maharashtra",
+            "484760886.62"
+          ],
+          [
+            "Punjab",
+            "476840778.69"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P24",
+      "difficulty": "Medium",
+      "question": "What are the delivered order totals per category across states?",
+      "sql": "SELECT category,SUM(order_count) AS orders FROM analytics_sales_by_state_category GROUP BY category ORDER BY orders DESC,category;",
+      "expected_result": {
+        "columns": [
+          "category",
+          "orders"
+        ],
+        "rows": [
+          [
+            "Electronics",
+            "53576"
+          ],
+          [
+            "Fashion",
+            "39842"
+          ],
+          [
+            "Home",
+            "26877"
+          ],
+          [
+            "Grocery",
+            "26778"
+          ],
+          [
+            "Sports",
+            "23410"
+          ],
+          [
+            "Books",
+            "16229"
+          ],
+          [
+            "Beauty",
+            "13427"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P25",
+      "difficulty": "Medium",
+      "question": "How many delivered units were sold per category nationally?",
+      "sql": "SELECT category,SUM(units) AS units FROM analytics_sales_by_state_category GROUP BY category ORDER BY units DESC,category;",
+      "expected_result": {
+        "columns": [
+          "category",
+          "units"
+        ],
+        "rows": [
+          [
+            "Electronics",
+            "66757"
+          ],
+          [
+            "Fashion",
+            "49807"
+          ],
+          [
+            "Home",
+            "33680"
+          ],
+          [
+            "Grocery",
+            "33346"
+          ],
+          [
+            "Sports",
+            "29318"
+          ],
+          [
+            "Books",
+            "20192"
+          ],
+          [
+            "Beauty",
+            "16734"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P26",
+      "difficulty": "Medium",
+      "question": "Which five brands had the most delivered orders?",
+      "sql": "SELECT brand,order_count FROM analytics_sales_by_brand ORDER BY order_count DESC,brand LIMIT 5;",
+      "expected_result": {
+        "columns": [
+          "brand",
+          "order_count"
+        ],
+        "rows": [
+          [
+            "Puma",
+            12962
+          ],
+          [
+            "Nike",
+            12660
+          ],
+          [
+            "HP",
+            10744
+          ],
+          [
+            "Noise",
+            10743
+          ],
+          [
+            "Apple",
+            10709
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P27",
+      "difficulty": "Medium",
+      "question": "What is the delivered average order amount by category in Haryana?",
+      "sql": "SELECT category,ROUND(total_amount/NULLIF(order_count,0),2) AS average_amount FROM analytics_sales_by_state_category WHERE state='Haryana' ORDER BY average_amount DESC,category;",
+      "expected_result": {
+        "columns": [
+          "category",
+          "average_amount"
+        ],
+        "rows": [
+          [
+            "Electronics",
+            "63322.24"
+          ],
+          [
+            "Home",
+            "21176.07"
+          ],
+          [
+            "Sports",
+            "16232.63"
+          ],
+          [
+            "Fashion",
+            "6713.67"
+          ],
+          [
+            "Beauty",
+            "2291.23"
+          ],
+          [
+            "Grocery",
+            "1239.78"
+          ],
+          [
+            "Books",
+            "925.56"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P28",
+      "difficulty": "Medium",
+      "question": "Which five state and payment combinations have the most delivered orders?",
+      "sql": "SELECT state,payment_mode,order_count FROM analytics_sales_by_state_payment ORDER BY order_count DESC,state,payment_mode LIMIT 5;",
+      "expected_result": {
+        "columns": [
+          "state",
+          "payment_mode",
+          "order_count"
+        ],
+        "rows": [
+          [
+            "UP",
+            "UPI",
+            13468
+          ],
+          [
+            "Rajasthan",
+            "UPI",
+            13316
+          ],
+          [
+            "Haryana",
+            "UPI",
+            13076
+          ],
+          [
+            "Maharashtra",
+            "UPI",
+            10495
+          ],
+          [
+            "Punjab",
+            "UPI",
+            10324
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P29",
+      "difficulty": "Medium",
+      "question": "How many delivered orders were placed in each year across states?",
+      "sql": "SELECT LEFT(order_month,4) AS order_year,SUM(order_count) AS orders FROM analytics_sales_by_state_month GROUP BY LEFT(order_month,4) ORDER BY order_year;",
+      "expected_result": {
+        "columns": [
+          "order_year",
+          "orders"
+        ],
+        "rows": [
+          [
+            "2024",
+            "55852"
+          ],
+          [
+            "2025",
+            "96654"
+          ],
+          [
+            "2026",
+            "47633"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P30",
+      "difficulty": "Medium",
+      "question": "What is the national delivered total and units by product category from product name aggregates?",
+      "sql": "SELECT category,SUM(units) AS units,SUM(total_amount) AS amount FROM analytics_sales_by_product GROUP BY category ORDER BY amount DESC,category;",
+      "expected_result": {
+        "columns": [
+          "category",
+          "units",
+          "amount"
+        ],
+        "rows": [
+          [
+            "Electronics",
+            "66757",
+            "3443287971.18"
+          ],
+          [
+            "Home",
+            "33680",
+            "573286014.19"
+          ],
+          [
+            "Sports",
+            "29318",
+            "379391823.29"
+          ],
+          [
+            "Fashion",
+            "49807",
+            "266579396.78"
+          ],
+          [
+            "Grocery",
+            "33346",
+            "33458775.10"
+          ],
+          [
+            "Beauty",
+            "16734",
+            "30659050.75"
+          ],
+          [
+            "Books",
+            "20192",
+            "14903323.12"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P31",
+      "difficulty": "Advanced",
+      "question": "Which category has the highest positive month-over-month delivered net sales growth?",
+      "sql": "WITH m AS (SELECT category,order_month,total_amount,LAG(total_amount) OVER (PARTITION BY category ORDER BY order_month) AS previous_amount,LAG(order_month) OVER (PARTITION BY category ORDER BY order_month) AS previous_month FROM analytics_sales_by_category_month) SELECT category,order_month,total_amount,previous_amount,ROUND(100*(total_amount-previous_amount)/NULLIF(previous_amount,0),2) AS growth_pct FROM m WHERE previous_amount IS NOT NULL AND TIMESTAMPDIFF(MONTH,STR_TO_DATE(CONCAT(previous_month,'-01'),'%Y-%m-%d'),STR_TO_DATE(CONCAT(order_month,'-01'),'%Y-%m-%d'))=1 AND total_amount>previous_amount ORDER BY growth_pct DESC,category,order_month LIMIT 1;",
+      "expected_result": {
+        "columns": [
+          "category",
+          "order_month",
+          "total_amount",
+          "previous_amount",
+          "growth_pct"
+        ],
+        "rows": [
+          [
+            "Beauty",
+            "2024-07",
+            "1290681.26",
+            "1047658.82",
+            "23.20"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P32",
+      "difficulty": "Advanced",
+      "question": "Which three categories rank highest by delivered net sales in each state?",
+      "sql": "WITH ranked AS (SELECT state,category,total_amount,ROW_NUMBER() OVER (PARTITION BY state ORDER BY total_amount DESC,category) AS category_rank FROM analytics_sales_by_state_category) SELECT state,category,total_amount,category_rank FROM ranked WHERE category_rank<=3 ORDER BY state,category_rank LIMIT 9;",
+      "expected_result": {
+        "columns": [
+          "state",
+          "category",
+          "total_amount",
+          "category_rank"
+        ],
+        "rows": [
+          [
+            "Delhi",
+            "Electronics",
+            "282068206.25",
+            1
+          ],
+          [
+            "Delhi",
+            "Home",
+            "43502790.55",
+            2
+          ],
+          [
+            "Delhi",
+            "Sports",
+            "29220019.58",
+            3
+          ],
+          [
+            "Gujarat",
+            "Electronics",
+            "346016511.78",
+            1
+          ],
+          [
+            "Gujarat",
+            "Home",
+            "58243198.51",
+            2
+          ],
+          [
+            "Gujarat",
+            "Sports",
+            "36940965.81",
+            3
+          ],
+          [
+            "Haryana",
+            "Electronics",
+            "432427586.80",
+            1
+          ],
+          [
+            "Haryana",
+            "Home",
+            "71659830.34",
+            2
+          ],
+          [
+            "Haryana",
+            "Sports",
+            "48551784.30",
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P33",
+      "difficulty": "Advanced",
+      "question": "Which three brands contribute the largest share of delivered net sales?",
+      "sql": "SELECT brand,total_amount,ROUND(100*total_amount/SUM(total_amount) OVER (),2) AS sales_share_pct FROM analytics_sales_by_brand ORDER BY total_amount DESC,brand LIMIT 3;",
+      "expected_result": {
+        "columns": [
+          "brand",
+          "total_amount",
+          "sales_share_pct"
+        ],
+        "rows": [
+          [
+            "HP",
+            "754932335.37",
+            "15.92"
+          ],
+          [
+            "Noise",
+            "729528091.79",
+            "15.39"
+          ],
+          [
+            "boAt",
+            "672449129.48",
+            "14.18"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P34",
+      "difficulty": "Advanced",
+      "question": "What is the change in monthly Haryana delivered sales in the first five recorded months?",
+      "sql": "WITH x AS (SELECT order_month,total_amount,LAG(total_amount) OVER (ORDER BY order_month) AS previous_amount FROM analytics_sales_by_state_month WHERE state='Haryana') SELECT order_month,total_amount,previous_amount,total_amount-previous_amount AS change_amount FROM x ORDER BY order_month LIMIT 5;",
+      "expected_result": {
+        "columns": [
+          "order_month",
+          "total_amount",
+          "previous_amount",
+          "change_amount"
+        ],
+        "rows": [
+          [
+            "2024-06",
+            "24707886.80",
+            null,
+            null
+          ],
+          [
+            "2024-07",
+            "23388856.20",
+            "24707886.80",
+            "-1319030.60"
+          ],
+          [
+            "2024-08",
+            "24063967.67",
+            "23388856.20",
+            "675111.47"
+          ],
+          [
+            "2024-09",
+            "21921925.91",
+            "24063967.67",
+            "-2142041.76"
+          ],
+          [
+            "2024-10",
+            "21507975.46",
+            "21921925.91",
+            "-413950.45"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P35",
+      "difficulty": "Advanced",
+      "question": "Which five category and payment combinations have the highest delivered average order amount?",
+      "sql": "SELECT category,payment_mode,order_count,ROUND(total_amount/NULLIF(order_count,0),2) AS average_amount FROM analytics_sales_by_category_payment ORDER BY average_amount DESC,category,payment_mode LIMIT 5;",
+      "expected_result": {
+        "columns": [
+          "category",
+          "payment_mode",
+          "order_count",
+          "average_amount"
+        ],
+        "rows": [
+          [
+            "Electronics",
+            "Debit Card",
+            4984,
+            "64747.03"
+          ],
+          [
+            "Electronics",
+            "COD",
+            16026,
+            "64559.87"
+          ],
+          [
+            "Electronics",
+            "UPI",
+            29663,
+            "64098.54"
+          ],
+          [
+            "Electronics",
+            "Credit Card",
+            2903,
+            "63588.47"
+          ],
+          [
+            "Home",
+            "COD",
+            9922,
+            "21605.30"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P36",
+      "difficulty": "Advanced",
+      "question": "Which five cities have the largest delivered order totals across categories?",
+      "sql": "SELECT state,city,SUM(order_count) AS orders FROM analytics_sales_by_city_category GROUP BY state,city ORDER BY orders DESC,state,city LIMIT 5;",
+      "expected_result": {
+        "columns": [
+          "state",
+          "city",
+          "orders"
+        ],
+        "rows": [
+          [
+            "Tamil Nadu",
+            "Madurai",
+            "5586"
+          ],
+          [
+            "West Bengal",
+            "Howrah",
+            "5475"
+          ],
+          [
+            "Delhi",
+            "New Delhi",
+            "5447"
+          ],
+          [
+            "UP",
+            "Varanasi",
+            "5415"
+          ],
+          [
+            "Tamil Nadu",
+            "Chennai",
+            "5314"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P37",
+      "difficulty": "Advanced",
+      "question": "Which categories have above-average delivered net sales across categories?",
+      "sql": "WITH totals AS (SELECT category,SUM(total_amount) AS amount FROM analytics_sales_by_state_category GROUP BY category) SELECT category,amount FROM totals WHERE amount>(SELECT AVG(amount) FROM totals) ORDER BY amount DESC,category;",
+      "expected_result": {
+        "columns": [
+          "category",
+          "amount"
+        ],
+        "rows": [
+          [
+            "Electronics",
+            "3443287971.18"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P38",
+      "difficulty": "Advanced",
+      "question": "Which five product names contribute most delivered net sales within Electronics?",
+      "sql": "SELECT product_name,total_amount,ROUND(100*total_amount/SUM(total_amount) OVER (PARTITION BY category),2) AS category_share_pct FROM analytics_sales_by_product WHERE category='Electronics' ORDER BY total_amount DESC,product_name LIMIT 5;",
+      "expected_result": {
+        "columns": [
+          "product_name",
+          "total_amount",
+          "category_share_pct"
+        ],
+        "rows": [
+          [
+            "Noise Watch V1",
+            "154871435.80",
+            "4.50"
+          ],
+          [
+            "Samsung Mobile V4",
+            "141414476.28",
+            "4.11"
+          ],
+          [
+            "HP Laptop V5",
+            "129040347.55",
+            "3.75"
+          ],
+          [
+            "boAt Headphones V8",
+            "128117634.66",
+            "3.72"
+          ],
+          [
+            "Noise Watch V7",
+            "114446849.61",
+            "3.32"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P39",
+      "difficulty": "Advanced",
+      "question": "Which state had the largest increase in delivered net sales from 2024 to 2025?",
+      "sql": "WITH y AS (SELECT state,LEFT(order_month,4) AS yr,SUM(total_amount) AS amount FROM analytics_sales_by_state_month WHERE order_month LIKE '2024-%' OR order_month LIKE '2025-%' GROUP BY state,LEFT(order_month,4)), t AS (SELECT state,SUM(CASE WHEN yr='2024' THEN amount ELSE 0 END) AS year_2024,SUM(CASE WHEN yr='2025' THEN amount ELSE 0 END) AS year_2025 FROM y GROUP BY state) SELECT state,year_2024,year_2025,year_2025-year_2024 AS increase_amount FROM t ORDER BY increase_amount DESC,state LIMIT 1;",
+      "expected_result": {
+        "columns": [
+          "state",
+          "year_2024",
+          "year_2025",
+          "increase_amount"
+        ],
+        "rows": [
+          [
+            "UP",
+            "169864802.56",
+            "297746838.90",
+            "127882036.34"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P40",
+      "difficulty": "Advanced",
+      "question": "Which five cities have the highest share of delivered state category sales in Electronics?",
+      "sql": "SELECT state,city,total_amount,ROUND(100*total_amount/SUM(total_amount) OVER (PARTITION BY state,category),2) AS state_category_share_pct FROM analytics_sales_by_city_category WHERE category='Electronics' ORDER BY state_category_share_pct DESC,state,city LIMIT 5;",
+      "expected_result": {
+        "columns": [
+          "state",
+          "city",
+          "total_amount",
+          "state_category_share_pct"
+        ],
+        "rows": [
+          [
+            "Tamil Nadu",
+            "Madurai",
+            "100087855.18",
+            "36.54"
+          ],
+          [
+            "Delhi",
+            "New Delhi",
+            "99321242.53",
+            "35.21"
+          ],
+          [
+            "West Bengal",
+            "Howrah",
+            "89541758.96",
+            "34.53"
+          ],
+          [
+            "Karnataka",
+            "Mysore",
+            "88994745.62",
+            "34.07"
+          ],
+          [
+            "West Bengal",
+            "Kolkata",
+            "87944803.45",
+            "33.91"
+          ]
+        ]
+      }
+    }
+  ]
+}
